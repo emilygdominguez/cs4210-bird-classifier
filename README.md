@@ -101,7 +101,3 @@ The prediction prototype returns the top-three predicted species and their confi
 - `src/train_baseline.py` trains and evaluates the original-image baseline model.
 - `src/predict.py` runs inference and returns the top-three species predictions.
 - `requirements.txt` lists the required Python packages.
-
-## Main Results
-
-The original-image baseline achieved 48.8% test accuracy. The cropped-and-augmented CNN achieved 57.0% test accuracy, an improvement of 8.2 percentage points on the held-out test set.
