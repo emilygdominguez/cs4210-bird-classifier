@@ -1,68 +1,67 @@
 # Bird Species Classifier
 
-This project is a PyTorch image-classification system for 10 bird species from the CUB-200-2011 dataset. It compares an original-image CNN baseline with a model that uses bird bounding-box crops and training-time data augmentation.
+## Overview
 
-## Project structure
+This project is an applied machine-learning system that classifies photographs of birds into one of 10 bird species. It uses a convolutional neural network (CNN) built with PyTorch.
 
-```text
-bird_classifier/
-├── src/
-│   ├── dataset.py          # CUB metadata loader and BirdDataset
-│   ├── model.py            # CNN architecture
-│   ├── train.py            # Cropped + augmented model training
-│   ├── train_baseline.py   # Original-image baseline training
-│   └── predict.py          # Top-three prediction prototype
-├── data/                   # Downloaded dataset; not included in Git
-├── results/                # Saved model weights and evaluation outputs
-├── requirements.txt
-└── README.md
-```
+The project compares two models:
+
+1. An original-image baseline model.
+2. A model that uses bird bounding-box crops and data augmentation.
+
+The goal is to determine whether focusing the model on the bird and introducing controlled image variations improves classification performance.
 
 ## Requirements
 
 - Python 3.10 or newer
-- PyTorch and torchvision
+- PyTorch
+- torchvision
 - NumPy
 - Pillow
 - Matplotlib
 - scikit-learn
 
-Create and activate a virtual environment, then install the dependencies:
+## Dataset Setup
 
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements.txt
-```
+This project uses the [CUB-200-2011 dataset](https://github.com/caltechvisionlab/caltechvisionlab.github.io/blob/master/_pages/datasets/cub_200_2011.md).
 
-## Dataset setup
-
-Download the CUB-200-2011 dataset from the official [Caltech dataset page](https://github.com/caltechvisionlab/caltechvisionlab.github.io/blob/master/_pages/datasets/cub_200_2011.md). Place the downloaded archive at:
+After downloading the dataset, place the compressed file in:
 
 ```text
 data/raw/CUB_200_2011.tgz
 ```
 
-Extract it from the project root:
+From the project’s main folder, extract the dataset:
 
 ```bash
 mkdir -p data/raw
 tar -xzf data/raw/CUB_200_2011.tgz -C data/raw
 ```
 
-The extracted directory should be:
+The extracted dataset should be located at:
 
 ```text
 data/raw/CUB_200_2011/
 ```
 
-The code selects 10 species, creates a stratified 70/15/15 train-validation-test split, and uses the CUB bounding-box annotations for the cropped model.
+## Running the Code
 
-## Running the code
+Run the following commands from the project’s main folder.
 
-Run all commands from the project root, with the virtual environment activated.
+Create and activate a virtual environment:
 
-To inspect the dataset metadata and verify a bounding-box crop:
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+```
+
+Install the required packages:
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+To verify the dataset and bounding-box cropping:
 
 ```bash
 python src/dataset.py
@@ -74,17 +73,13 @@ To train the cropped-and-augmented CNN:
 python src/train.py
 ```
 
-This trains for 30 epochs, evaluates the held-out test set, saves the model to `results/bird_cnn_cropped_augmented.pth`, and saves a confusion matrix.
-
 To train the original-image baseline:
 
 ```bash
 python src/train_baseline.py
 ```
 
-This saves the baseline model to `results/bird_cnn_baseline.pth` and saves a separate baseline confusion matrix.
-
-To run the prediction prototype using a held-out CUB example:
+To run the prediction prototype using a held-out CUB image:
 
 ```bash
 python src/predict.py
@@ -96,9 +91,17 @@ To classify a specific image:
 python src/predict.py "/path/to/bird_photo.jpg"
 ```
 
-The prototype reports the top-three species predictions and their confidence scores.
+The prediction prototype returns the top-three predicted species and their confidence scores.
 
-## Main results
+## Main Files
+
+- `src/dataset.py` loads the CUB metadata, creates the dataset splits, and handles image preprocessing and bounding-box cropping.
+- `src/model.py` defines the PyTorch CNN architecture.
+- `src/train.py` trains and evaluates the cropped-and-augmented CNN.
+- `src/train_baseline.py` trains and evaluates the original-image baseline model.
+- `src/predict.py` runs inference and returns the top-three species predictions.
+- `requirements.txt` lists the required Python packages.
+
+## Main Results
 
 The original-image baseline achieved 48.8% test accuracy. The cropped-and-augmented CNN achieved 57.0% test accuracy, an improvement of 8.2 percentage points on the held-out test set.
-
