@@ -1,0 +1,16 @@
+                         precision    recall  f1-score   support
+
+   Red winged Blackbird       0.33      0.78      0.47         9
+        Rusty Blackbird       0.36      0.44      0.40         9
+Yellow headed Blackbird       0.00      0.00      0.00         9
+               Bobolink       0.67      0.44      0.53         9
+         Indigo Bunting       0.86      0.67      0.75         9
+         Lazuli Bunting       0.33      0.25      0.29         8
+        Painted Bunting       0.86      0.67      0.75         9
+               Cardinal       0.80      1.00      0.89         8
+        Spotted Catbird       0.43      0.43      0.43         7
+           Gray Catbird       0.33      0.22      0.27         9
+
+               accuracy                           0.49        86
+              macro avg       0.50      0.49      0.48        86
+           weighted avg       0.50      0.49      0.48        86

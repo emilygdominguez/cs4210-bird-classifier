@@ -249,6 +249,12 @@ def main():
     print("\nClassification Report:")
     print(report)
 
+    with open(
+        "results/classification_report_baseline.txt",
+        "w",
+    ) as report_file:
+        report_file.write(report)
+
     matrix = confusion_matrix(
         all_test_labels,
         all_test_predictions,
