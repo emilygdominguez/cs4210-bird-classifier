@@ -1,3 +1,12 @@
+"""
+Training and evaluation script for the cropped-and-augmented CNN.
+
+This script selects the 10 bird species, crops birds using their
+bounding-box annotations, applies training augmentation, and trains 
+the PyTorch CNN. It then evaluates using accuracy, classification 
+metrics, and a confusion matrix.
+"""
+
 import torch
 import torch.nn as nn
 from torch.utils.data import DataLoader

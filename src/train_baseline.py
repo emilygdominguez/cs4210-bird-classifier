@@ -1,3 +1,11 @@
+"""
+Training and evaluation script for the original-image baseline CNN.
+
+This script trains the PyTorch CNN using the original bird images
+with no bounding-box cropping or training augmentation. It evaluates
+the baseline using accuracy, classification metrics, and a confusion matrix.
+"""
+
 import torch
 import torch.nn as nn
 from torch.utils.data import DataLoader

@@ -1,3 +1,11 @@
+"""
+Streamlit interface for the bird species classifier.
+
+This app accepts an uploaded bird photograph, applies the same
+preprocessing used by the baseline model, and displays the model's
+top-three species predictions with confidence scores.
+"""
+
 import streamlit as st
 import torch
 from PIL import Image

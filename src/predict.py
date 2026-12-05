@@ -1,3 +1,10 @@
+"""
+Command-line inference script for the bird species classifier.
+
+Loads the trained baseline model, accepts an image path, and 
+returns the top-three predicted bird species with confidence scores.
+"""
+
 import sys
 from pathlib import Path
 
