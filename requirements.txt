@@ -4,4 +4,4 @@ numpy
 Pillow
 matplotlib
 scikit-learn
-
+streamlit
