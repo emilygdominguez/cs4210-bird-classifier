@@ -11,6 +11,8 @@ The project compares two models:
 
 The goal is to determine whether focusing the model on the bird and introducing controlled image variations improves classification performance.
 
+The project also includes a basic interface that allows users to upload a bird photograph and view the model’s top-three predictions with confidence scores. (Predictions are limited to the 10 trained species.)
+
 ## Requirements
 
 - Python 3.10 or newer
@@ -20,6 +22,7 @@ The goal is to determine whether focusing the model on the bird and introducing 
 - Pillow
 - Matplotlib
 - scikit-learn
+- Streamlit
 
 ## Dataset Setup
 
@@ -93,6 +96,14 @@ python src/predict.py "/path/to/bird_photo.jpg"
 
 The prediction prototype returns the top-three predicted species and their confidence scores.
 
+### Run the Streamlit Interface
+
+From the project’s main folder, run:
+
+```bash
+streamlit run src/app.py
+```
+
 ## Main Files
 
 - `src/dataset.py` loads the CUB metadata, creates the dataset splits, and handles image preprocessing and bounding-box cropping.
@@ -101,11 +112,3 @@ The prediction prototype returns the top-three predicted species and their confi
 - `src/train_baseline.py` trains and evaluates the original-image baseline model.
 - `src/predict.py` runs inference and returns the top-three species predictions.
 - `requirements.txt` lists the required Python packages.
-
-## Result Files
-- `results/classification_report_cropped.txt` contains precision, recall, F1-score, and support for the cropped-and-augmented model.
-- `results/classification_report_baseline.txt` contains the same metrics for the original-image baseline.
-- `results/confusion_matrix.png` is the cropped-and-augmented model’s confusion matrix.
-- `results/confusion_matrix_baseline.png` is the original-image baseline confusion matrix.
-- `results/bird_cnn_cropped_augmented.pth` is the saved cropped-and-augmented model.
-- `results/bird_cnn_baseline.pth` is the saved baseline model.
