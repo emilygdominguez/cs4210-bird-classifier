@@ -6,7 +6,11 @@ from sklearn.model_selection import train_test_split
 from dataset import load_metadata, BirdDataset
 from model import BirdCNN
 import matplotlib.pyplot as plt
-from sklearn.metrics import confusion_matrix, ConfusionMatrixDisplay
+from sklearn.metrics import (
+    classification_report,
+    confusion_matrix,
+    ConfusionMatrixDisplay,
+)
 
 
 DATA_DIR = "data/raw/CUB_200_2011"
@@ -233,6 +237,17 @@ def main():
         class_names_by_label[label]
         for label in sorted(selected_labels)
     ]
+
+    report = classification_report(
+        all_test_labels,
+        all_test_predictions,
+        labels=list(range(len(ordered_class_names))),
+        target_names=ordered_class_names,
+        zero_division=0,
+    )
+
+    print("\nClassification Report:")
+    print(report)
 
     matrix = confusion_matrix(
         all_test_labels,
